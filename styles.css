@@ -1864,6 +1864,15 @@ body::after {
 /* ==========================================================================
    Custom Circular Cursor (Reference: Editing Portfolio v1)
    ========================================================================== */
+/* Hide the native cursor everywhere while the custom cursor is active */
+@media (prefers-reduced-motion: no-preference) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
 .cursor {
   position: fixed;
   top: 0;
@@ -1874,7 +1883,6 @@ body::after {
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
   background: rgba(139, 92, 246, 0.08);
   backdrop-filter: blur(4px);
   transform: translate(-50%, -50%);
@@ -1889,31 +1897,6 @@ body::after {
   background: #8b5cf6;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-}
-
-.cursor-label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #8b5cf6;
-  opacity: 0;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.cursor.hovered {
-  width: 70px;
-  height: 70px;
-  border-color: #8b5cf6;
-  background: rgba(139, 92, 246, 0.18);
-}
-
-.cursor.hovered .cursor-label {
-  opacity: 1;
 }
 
 .cursor.hidden {

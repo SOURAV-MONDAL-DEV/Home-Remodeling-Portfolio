@@ -35,7 +35,6 @@
   // ==========================================================================
   const cursor = $('#cursor');
   const cursorDot = $('#cursor-dot');
-  const cursorLabel = $('#cursor-label');
   let mouseX = 0;
   let mouseY = 0;
   let cursorX = 0;
@@ -56,34 +55,6 @@
       requestAnimationFrame(animateCursor);
     }
     animateCursor();
-
-    const interactiveEls = document.querySelectorAll(
-      "a, button, .portfolio__card, .service-card, .contact-item, .btn-hire, .hero-cta, .nav-links a, .portfolio__card, .btn, [role='button'], input, textarea, select"
-    );
-
-    interactiveEls.forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        cursor.classList.add("hovered");
-      });
-      el.addEventListener("mouseleave", () => {
-        cursor.classList.remove("hovered");
-      });
-    });
-
-    document.addEventListener("mouseover", (e) => {
-      if (e.target.closest(".portfolio__card")) {
-        cursorLabel.textContent = "PLAY";
-        cursor.classList.add("hovered");
-      }
-    });
-
-    document.addEventListener("mouseout", (e) => {
-      if (e.target.closest(".portfolio__card")) {
-        cursorLabel.textContent = "PLAY";
-        const onInteractive = e.relatedTarget && e.relatedTarget.closest("a, button, .portfolio__card, .service-card, .contact-item, .btn-hire, .hero-cta, .nav-links a");
-        if (!onInteractive) cursor.classList.remove("hovered");
-      }
-    });
   } else {
     cursor.style.display = "none";
   }
