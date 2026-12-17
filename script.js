@@ -1120,12 +1120,12 @@ handleScroll() {
       el.style.setProperty('--delay', `${i * 100}ms`);
     });
 
-    $('.contact__info')?.setAttribute('data-animate', 'fade-up');
-    $('.contact__form')?.setAttribute('data-animate', 'fade-up');
-    $$('.contact__method').forEach((el, i) => {
+    $$('.contact-card').forEach((el, i) => {
       el.setAttribute('data-animate', 'fade-up');
       el.style.setProperty('--delay', `${i * 100}ms`);
     });
+    $('.contact__social')?.setAttribute('data-animate', 'fade-up');
+    $('.contact__form')?.setAttribute('data-animate', 'fade-up');
   }
 
   init();
