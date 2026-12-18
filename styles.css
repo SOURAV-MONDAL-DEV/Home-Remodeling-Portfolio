@@ -2440,11 +2440,12 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .about__visual {
-    max-width: 500px;
+    width: 100%;
     margin: 0 auto;
   }
 
   .about__content {
+    width: 100%;
     padding: var(--space-4) 0;
   }
 
