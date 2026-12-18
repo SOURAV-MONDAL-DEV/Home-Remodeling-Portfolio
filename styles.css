@@ -2449,6 +2449,14 @@ h1, h2, h3, h4, h5, h6 {
     padding: var(--space-4) 0;
   }
 
+  .about__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about__stat {
+    min-width: 0;
+  }
+
   .about__metrics {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -2570,6 +2578,15 @@ h1, h2, h3, h4, h5, h6 {
 
   .about {
     padding: var(--space-16) 0;
+  }
+
+  .about__stat {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .about__stat-number {
+    width: 100%;
+    max-width: 120px;
   }
 
   .about__metrics {
