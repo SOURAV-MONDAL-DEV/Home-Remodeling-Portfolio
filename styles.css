@@ -2062,7 +2062,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-size: var(--fs-4xl);
   font-weight: 700;
-  min-width: 120px;
+  width: 120px;
   background: var(--gradient-text);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
