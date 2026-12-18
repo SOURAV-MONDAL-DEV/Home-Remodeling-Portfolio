@@ -7,6 +7,7 @@ compatibility_date = "2026-12-18"
 
 [env.production]
 account_id = "3b1c4cb0ce2f2aec2d8ed6499138d0e1"
+pages_build_output_dir = "."
 
 [env.production.vars]
 CF_ACCOUNT_ID = "3b1c4cb0ce2f2aec2d8ed6499138d0e1"
