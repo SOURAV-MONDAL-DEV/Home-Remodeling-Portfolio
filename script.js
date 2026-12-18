@@ -949,24 +949,30 @@ handleScroll() {
       this.setLoading(true);
 
       try {
-        const formData = new FormData(this.form);
+        const name = this.form.querySelector('#name')?.value.trim() || '';
+        const email = this.form.querySelector('#email')?.value.trim() || '';
+        const message = this.form.querySelector('#message')?.value.trim() || '';
+
         const response = await fetch(this.form.action, {
           method: 'POST',
-          body: formData,
           headers: {
+            'Content-Type': 'application/json',
             'Accept': 'application/json'
-          }
+          },
+          body: JSON.stringify({ name, email, message })
         });
 
-        if (response.ok) {
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok && result.success) {
           this.showSuccess();
           this.form.reset();
         } else {
-          throw new Error('Form submission failed');
+          throw new Error(result.error || 'Form submission failed');
         }
       } catch (error) {
         console.error('Form error:', error);
-        this.showError('Something went wrong. Please try again or contact me directly.');
+        this.showError(error.message || 'Something went wrong. Please try again or contact me directly.');
       } finally {
         this.setLoading(false, originalText);
       }

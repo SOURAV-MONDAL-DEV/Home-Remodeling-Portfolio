@@ -1,0 +1,16 @@
+# Cloudflare Pages Functions configuration for local development
+# `wrangler pages dev` uses this file. Secrets are loaded from .dev.vars (gitignored).
+# Never commit .dev.vars or any secret values.
+
+name = "home-remodeling-portfolio"
+compatibility_date = "2026-12-18"
+
+[env.production]
+account_id = "3b1c4cb0ce2f2aec2d8ed6499138d0e1"
+
+[env.production.vars]
+CF_ACCOUNT_ID = "3b1c4cb0ce2f2aec2d8ed6499138d0e1"
+
+# CF_API_TOKEN is set as a Page secret (not in this file) via:
+#   wrangler pages secret put CF_API_TOKEN
+# or in the Cloudflare Pages dashboard → Settings → Functions → Environment variables.

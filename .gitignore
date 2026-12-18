@@ -4,6 +4,8 @@ node_modules/
 # Environment files and secrets
 .env
 .env.*
+.env.vars
+.dev.vars
 !.env.example
 *.pem
 *.key
@@ -27,3 +29,6 @@ Desktop.ini
 
 # Temporary files
 *.tmp
+
+# Wrangler cache
+.wrangler/
