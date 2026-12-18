@@ -1960,33 +1960,26 @@ h1, h2, h3, h4, h5, h6 {
    Hero Gradient Text Animation
    ========================================================================== */
 .hero__highlight--animated {
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-primary) 0%,
-    var(--color-accent-secondary) 30%,
-    var(--color-accent-primary) 60%,
-    var(--color-accent-secondary) 100%
-  );
-  background-size: 200% 200%;
+  display: inline-block;
+  background: linear-gradient(90deg, #22B5E8, #8B5CF6, #F472B6, #22B5E8) 0% 0% / 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradientShift 4s ease-in-out infinite;
+  color: transparent;
+  text-shadow: none;
+  animation: shim 6s linear infinite;
 }
 
-@keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+@keyframes shim {
+  to {
+    background-position: 200% 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__highlight--animated {
     animation: none;
-    background-position: 0% 50%;
+    background-position: 0% 0%;
   }
 }
 
@@ -2200,33 +2193,26 @@ h1, h2, h3, h4, h5, h6 {
    Hero Section - Animated Gradient Text
    ========================================================================== */
 .hero__highlight--animated {
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-primary) 0%,
-    var(--color-accent-secondary) 30%,
-    var(--color-accent-primary) 60%,
-    var(--color-accent-secondary) 100%
-  );
-  background-size: 200% 200%;
+  display: inline-block;
+  background: linear-gradient(90deg, #22B5E8, #8B5CF6, #F472B6, #22B5E8) 0% 0% / 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradientShift 4s ease-in-out infinite;
+  color: transparent;
+  text-shadow: none;
+  animation: shim 6s linear infinite;
 }
 
-@keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+@keyframes shim {
+  to {
+    background-position: 200% 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__highlight--animated {
     animation: none;
-    background-position: 0% 50%;
+    background-position: 0% 0%;
   }
 }
 

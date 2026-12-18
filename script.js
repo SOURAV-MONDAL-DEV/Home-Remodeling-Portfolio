@@ -834,6 +834,9 @@ handleScroll() {
     constructor() {
       this.counters = $$('[data-count]');
       this.observer = null;
+      this.visibleCounters = new Set();
+      this.animations = new Map();
+      this.onVisibilityChange = this.onVisibilityChange.bind(this);
       this.init();
     }
 
@@ -843,16 +846,20 @@ handleScroll() {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReducedMotion) {
         this.counters.forEach(counter => {
-          counter.textContent = counter.dataset.count;
+          counter.textContent = `${counter.dataset.count}${counter.dataset.suffix || ''}`;
         });
         return;
       }
 
       this.observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
+          const counter = entry.target;
           if (entry.isIntersecting) {
-            this.animateCounter(entry.target);
-            this.observer.unobserve(entry.target);
+            this.visibleCounters.add(counter);
+            this.animateCounter(counter);
+          } else {
+            this.visibleCounters.delete(counter);
+            this.resetCounter(counter);
           }
         });
       }, {
@@ -860,28 +867,55 @@ handleScroll() {
       });
 
       this.counters.forEach(counter => this.observer.observe(counter));
+      document.addEventListener('visibilitychange', this.onVisibilityChange);
+    }
+
+    onVisibilityChange() {
+      if (document.visibilityState !== 'visible') return;
+
+      this.visibleCounters.forEach(counter => {
+        this.animateCounter(counter);
+      });
+    }
+
+    resetCounter(element) {
+      this.cancelAnimation(element);
+      element.textContent = `0${element.dataset.suffix || ''}`;
+    }
+
+    cancelAnimation(element) {
+      const frame = this.animations.get(element);
+      if (frame) {
+        cancelAnimationFrame(frame);
+        this.animations.delete(element);
+      }
     }
 
     animateCounter(element) {
+      this.cancelAnimation(element);
+
       const target = parseInt(element.dataset.count, 10);
+      const suffix = element.dataset.suffix || '';
       const duration = 2000;
       const startTime = performance.now();
+      element.textContent = `0${suffix}`;
 
       const updateCounter = (currentTime) => {
         const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
+        const progress = Math.min(Math.max(elapsed / duration, 0), 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = Math.floor(target * eased);
-        element.textContent = current.toLocaleString();
+        element.textContent = `${current.toLocaleString()}${suffix}`;
 
         if (progress < 1) {
-          requestAnimationFrame(updateCounter);
+          this.animations.set(element, requestAnimationFrame(updateCounter));
         } else {
-          element.textContent = target.toLocaleString();
+          this.animations.delete(element);
+          element.textContent = `${target.toLocaleString()}${suffix}`;
         }
       };
 
-      requestAnimationFrame(updateCounter);
+      this.animations.set(element, requestAnimationFrame(updateCounter));
     }
   }
 
