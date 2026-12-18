@@ -1909,19 +1909,7 @@ h1, h2, h3, h4, h5, h6 {
   animation: bgup linear infinite;
 }
 
-/* L4 — Grid, sparkle overlay, fade and vignette */
-.bg-grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(#ffffff0a 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
-          mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
-}
-
+/* L4 — Shimmer overlay, fade and vignette */
 .bg-fxm {
   position: absolute;
   inset: 0;

@@ -1075,10 +1075,6 @@ handleScroll() {
         this.addStars(layer);
         this.addRisingDots(layer);
 
-        const grid = document.createElement('div');
-        grid.className = 'bg-grid';
-        layer.appendChild(grid);
-
         const fx = document.createElement('div');
         fx.className = 'bg-fxm';
         layer.appendChild(fx);
