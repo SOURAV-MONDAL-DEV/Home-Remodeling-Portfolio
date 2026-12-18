@@ -4,6 +4,7 @@
 
 name = "home-remodeling-portfolio"
 compatibility_date = "2026-12-18"
+pages_build_output_dir = "."
 
 [env.production]
 account_id = "3b1c4cb0ce2f2aec2d8ed6499138d0e1"

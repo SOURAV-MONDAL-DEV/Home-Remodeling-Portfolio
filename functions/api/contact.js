@@ -60,8 +60,8 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   // Read secrets from environment (Pages secrets / .dev.vars)
-  const apiToken = env.CF_API_TOKEN || CF_API_TOKEN;
-  const accountId = env.CF_ACCOUNT_ID || CF_ACCOUNT_ID;
+  const apiToken = env.CF_API_TOKEN;
+  const accountId = env.CF_ACCOUNT_ID;
 
   if (!apiToken || !accountId) {
     console.error("Missing CF_API_TOKEN or CF_ACCOUNT_ID environment variables");
