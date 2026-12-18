@@ -1,6 +1,7 @@
 // Cloudflare Pages Function: /api/contact
 // Handles contact form submissions and sends email via Cloudflare Email Sending REST API.
 // All secrets are server-side (environment variables / Pages secrets). Nothing secret is in frontend code.
+// Deployment test: 2026-12-18 final
 
 const FROM_EMAIL = "website@profimize.com";
 const TO_EMAIL = "sourav@profimize.com";
