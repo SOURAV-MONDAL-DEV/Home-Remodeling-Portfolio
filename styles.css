@@ -1246,6 +1246,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .about__metric-number {
   display: block;
+  min-width: 4.5ch;
   font-family: var(--font-heading);
   font-size: var(--fs-3xl);
   font-weight: 700;
@@ -2304,6 +2305,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .about__metric-number {
   display: block;
+  min-width: 4.5ch;
   font-family: var(--font-heading);
   font-size: var(--fs-3xl);
   font-weight: 700;
