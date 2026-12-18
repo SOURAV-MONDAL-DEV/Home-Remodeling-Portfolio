@@ -19,7 +19,7 @@
   /* Gradients */
   --gradient-accent: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
   --gradient-accent-subtle: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(167, 139, 250, 0.1) 100%);
-  --gradient-hero: linear-gradient(180deg, rgba(17, 16, 26, 0) 0%, rgba(17, 16, 26, 0.6) 50%, #11101A 100%);
+  --gradient-hero: linear-gradient(180deg, rgba(14, 18, 26, 0) 0%, rgba(14, 18, 26, 0.6) 50%, #0e121a 100%);
   --gradient-card: linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
   --gradient-text: linear-gradient(135deg, #F5F3FF 0%, #A78BFA 100%);
 
@@ -92,6 +92,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background-color: #0e121a;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,7 +111,7 @@ body {
   font-size: var(--fs-base);
   line-height: 1.6;
   color: var(--color-text-primary);
-  background-color: var(--color-bg-primary);
+  background-color: #0e121a;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -436,6 +437,10 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
   overflow: hidden;
   padding-top: var(--header-height);
+  background:
+    radial-gradient(ellipse at 50% 100%, #22B5E83a, transparent 65%),
+    radial-gradient(ellipse at 20% 0%, #8B5CF62a, transparent 55%),
+    #0e121a;
 }
 
 .hero__background {
@@ -695,7 +700,10 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 .portfolio {
   padding: var(--space-24) 0;
-  background: var(--color-bg-primary);
+  background:
+    radial-gradient(ellipse at 50% 100%, #22B5E83a, transparent 65%),
+    radial-gradient(ellipse at 20% 0%, #8B5CF62a, transparent 55%),
+    #0e121a;
 }
 
 .portfolio__grid-wrapper {
@@ -1164,7 +1172,10 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 .about {
   padding: var(--space-24) 0;
-  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-card) 100%);
+  background:
+    radial-gradient(ellipse at 50% 100%, #22B5E83a, transparent 65%),
+    radial-gradient(ellipse at 20% 0%, #8B5CF62a, transparent 55%),
+    #0e121a;
 }
 
 .about__grid {
@@ -1318,7 +1329,10 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 .contact {
   padding: var(--space-24) 0;
-  background: var(--color-bg-primary);
+  background:
+    radial-gradient(ellipse at 50% 100%, #22B5E83a, transparent 65%),
+    radial-gradient(ellipse at 20% 0%, #8B5CF62a, transparent 55%),
+    #0e121a;
 }
 
 .contact__body {
@@ -1614,7 +1628,10 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 .footer {
   padding: var(--space-8) 0;
-  background: var(--color-bg-card);
+  background:
+    radial-gradient(ellipse at 50% 100%, #22B5E83a, transparent 65%),
+    radial-gradient(ellipse at 20% 0%, #8B5CF62a, transparent 55%),
+    #0e121a;
   border-top: 1px solid var(--color-border);
 }
 
@@ -1783,41 +1800,172 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   Background Radial Gradients
+   Aurora Star Background
    ========================================================================== */
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
+@keyframes aur {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(6vw, 4vh) scale(1.18); }
+  100% { transform: translate(-4vw, -3vh) scale(1.05); }
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.35; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes drift {
+  0%   { transform: translate(-16px, -8px); }
+  100% { transform: translate(16px, 10px); }
+}
+
+@keyframes flt {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(20px, -28px); }
+}
+
+@keyframes bgup {
+  0%   { transform: translateY(0); opacity: 0; }
+  15%  { opacity: 0.8; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes rise {
+  0%   { transform: translateY(0); opacity: 0; }
+  15%  { opacity: 0.7; }
+  100% { transform: translateY(-105vh); opacity: 0; }
+}
+
+@keyframes fxm {
+  from { background-position: 0% 0; }
+  to   { background-position: 100% 0; }
+}
+
+/* Sections hosting the decorative background layers */
+.hero,
+.portfolio,
+.about,
+.contact {
+  position: relative;
+  isolation: isolate;
+}
+
+.portfolio > .container,
+.about > .container,
+.contact > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* L1 & L2 — Aurora blobs, star particles and rising dots */
+.bgm {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero > .bgm {
+  z-index: 1;
+}
+
+.bgm i {
+  position: absolute;
+  border-radius: 50%;
+  animation: aur 20s ease-in-out infinite alternate;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+
+.star--float {
+  animation-name: flt;
+  animation-duration: 8s;
+}
+
+.star__tw {
+  display: block;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
+  background: var(--star-color, #ffffff);
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.bgm b {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bgup linear infinite;
+}
+
+/* L4 — Grid, sparkle overlay, fade and vignette */
+.bg-grid {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
-  z-index: -1;
+  background-image:
+    linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
 }
 
-body::before {
-  background: radial-gradient(
-    ellipse 70% 50% at 80% 15%,
-    rgba(255, 255, 255, 0.03) 0%,
-    transparent 70%
-  );
+.bg-fxm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 38%, #ffffff12 50%, transparent 62%) 0 0 / 300% 100%;
+  -webkit-mask: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 100%);
+          mask: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 100%);
+  animation: fxm 18s linear infinite;
 }
 
-body::after {
-  background: radial-gradient(
-    ellipse 60% 45% at 15% 85%,
-    rgba(255, 255, 255, 0.025) 0%,
-    transparent 70%
-  );
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 0%, #05070A 95%);
+}
+
+.bg-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 200px;
+  pointer-events: none;
+  background: linear-gradient(transparent, #0B0E13);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
-    display: none;
+  .bgm i,
+  .bgm b,
+  .star,
+  .star__tw,
+  .bg-fxm {
+    animation: none !important;
   }
+}
+
+[data-lite="1"] .bgm i,
+[data-lite="1"] .bgm b,
+[data-lite="1"] .star,
+[data-lite="1"] .star__tw,
+[data-lite="1"] .bg-fxm {
+  animation: none !important;
 }
 
 /* ==========================================================================
@@ -2099,7 +2247,10 @@ body::after {
    ========================================================================== */
 .about {
   padding: var(--space-24) 0;
-  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-card) 100%);
+  background:
+    radial-gradient(ellipse at 50% 100%, #22B5E83a, transparent 65%),
+    radial-gradient(ellipse at 20% 0%, #8B5CF62a, transparent 55%),
+    #0e121a;
 }
 
 .about__grid {

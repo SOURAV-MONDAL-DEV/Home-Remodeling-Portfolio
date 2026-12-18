@@ -1048,34 +1048,105 @@ handleScroll() {
   }
 
   // ==========================================================================
-  // Parallax Effect for Hero
+  // Aurora Star Background (decorative)
   // ==========================================================================
-  class HeroParallax {
+  class AuroraStarBackground {
     constructor() {
-      this.hero = $('.hero');
-      this.slides = $$('.hero__slide-bg');
+      this.lite = window.matchMedia('(max-width: 768px)').matches ||
+        (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2);
+      this.starColors = ['#22B5E8', '#8B5CF6', '#F472B6', '#ffffff'];
+      this.blobPreset = [
+        'left:-10%;top:-20%;width:min(50vmax,1000px);height:min(50vmax,1000px);background:radial-gradient(circle, rgba(139,92,246,0.30), rgba(139,92,246,0) 62%);animation:aur 20s ease-in-out infinite alternate;',
+        'right:-15%;bottom:-25%;width:min(46vmax,1000px);height:min(46vmax,1000px);background:radial-gradient(circle, rgba(34,181,232,0.26), rgba(34,181,232,0) 62%);animation:aur 26s ease-in-out infinite alternate-reverse;'
+      ];
       this.init();
     }
 
     init() {
-      if (!this.hero || this.slides.length === 0) return;
+      if ($('.bgm')) return;
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) return;
+      const sections = $$('.hero, .portfolio, .about, .contact');
+      sections.forEach((section) => {
+        const layer = document.createElement('div');
+        layer.className = 'bgm';
+        layer.setAttribute('aria-hidden', 'true');
 
-      window.addEventListener('scroll', throttle(() => {
-        const scrollY = window.scrollY;
-        const heroHeight = this.hero.offsetHeight;
+        this.addBlobs(layer);
+        this.addStars(layer);
+        this.addRisingDots(layer);
 
-        if (scrollY < heroHeight) {
-          const progress = scrollY / heroHeight;
-          this.slides.forEach((slide, index) => {
-            const speed = 0.15 + (index * 0.02);
-            const yOffset = scrollY * speed;
-            slide.style.transform = `translate3d(0, ${yOffset}px, 0) scale(1.05)`;
-          });
-        }
-      }, 16), { passive: true });
+        const grid = document.createElement('div');
+        grid.className = 'bg-grid';
+        layer.appendChild(grid);
+
+        const fx = document.createElement('div');
+        fx.className = 'bg-fxm';
+        layer.appendChild(fx);
+
+        const vignette = document.createElement('div');
+        vignette.className = 'bg-vignette';
+        layer.appendChild(vignette);
+
+        const fade = document.createElement('div');
+        fade.className = 'bg-fade';
+        layer.appendChild(fade);
+
+        section.prepend(layer);
+      });
+    }
+
+    addBlobs(layer) {
+      this.blobPreset.forEach(css => {
+        const blob = document.createElement('i');
+        blob.style.cssText = css;
+        layer.appendChild(blob);
+      });
+    }
+
+    addStars(layer) {
+      const field = document.createElement('div');
+      field.className = 'starfield';
+      const count = this.lite ? 14 : 44;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const size = 3 + (i % 3) * 2;
+        const x = ((i * 173) % 1300) - 650;
+        const y = ((i * 91) % 760) - 380;
+        const delay = -((i % 9) * 0.6);
+
+        const star = document.createElement('div');
+        star.className = i % 3 === 1 ? 'star star--float' : 'star';
+        star.style.left = `calc(50% + ${x}px)`;
+        star.style.top = `calc(50% + ${y}px)`;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.setProperty('--star-color', this.starColors[i % this.starColors.length]);
+        star.style.animationDelay = `${delay}s`;
+
+        const twinkle = document.createElement('span');
+        twinkle.className = 'star__tw';
+        twinkle.style.animationDelay = `${delay}s`;
+
+        star.appendChild(twinkle);
+        fragment.appendChild(star);
+      }
+
+      field.appendChild(fragment);
+      layer.appendChild(field);
+    }
+
+    addRisingDots(layer) {
+      const colors = ['#8B5CF6', '#22B5E8'];
+      for (let i = 0; i < 8; i++) {
+        const dot = document.createElement('b');
+        const size = 3 + (i % 3) * 2;
+        dot.style.cssText =
+          `left:${8 + i * 12}%;width:${size}px;height:${size}px;` +
+          `background:${colors[i % 2]};animation-duration:${14 + i * 2}s;` +
+          `animation-delay:-${i * 3}s;`;
+        layer.appendChild(dot);
+      }
     }
   }
 
@@ -1091,6 +1162,7 @@ handleScroll() {
   }
 
   function initComponents() {
+    new AuroraStarBackground();
     addAnimationAttributes();
 
     // Initialize new design elements
@@ -1099,7 +1171,6 @@ handleScroll() {
     window.ScrollAnimationsInstance = new ScrollAnimations();
     new CounterAnimation();
     new ContactForm();
-    new HeroParallax();
     
     // Only initialize YouTubeGallery if portfolio grid exists
     if ($('#portfolio-grid')) {
