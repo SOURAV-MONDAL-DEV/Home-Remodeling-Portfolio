@@ -1142,8 +1142,8 @@ h1, h2, h3, h4, h5, h6 {
   }
   
   .portfolio__card {
-    flex: 0 0 100%;
-    max-width: none;
+    flex: 0 0 calc(50% - var(--space-3));
+    max-width: calc(50% - var(--space-3));
   }
   
   .video-modal__container {
@@ -1182,7 +1182,7 @@ h1, h2, h3, h4, h5, h6 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-12);
-  align-items: start;
+  align-items: stretch;
 }
 
 .about__visual {
@@ -1967,6 +1967,7 @@ h1, h2, h3, h4, h5, h6 {
   background-clip: text;
   color: transparent;
   text-shadow: none;
+  font-weight: 700;
   animation: shim 6s linear infinite;
 }
 
@@ -2200,6 +2201,7 @@ h1, h2, h3, h4, h5, h6 {
   background-clip: text;
   color: transparent;
   text-shadow: none;
+  font-weight: 700;
   animation: shim 6s linear infinite;
 }
 
@@ -2231,7 +2233,7 @@ h1, h2, h3, h4, h5, h6 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-16);
-  align-items: start;
+  align-items: stretch;
 }
 
 .about__visual {

@@ -904,7 +904,7 @@ handleScroll() {
         const elapsed = currentTime - startTime;
         const progress = Math.min(Math.max(elapsed / duration, 0), 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.floor(target * eased);
+        const current = Math.round(target * eased);
         element.textContent = `${current.toLocaleString()}${suffix}`;
 
         if (progress < 1) {
